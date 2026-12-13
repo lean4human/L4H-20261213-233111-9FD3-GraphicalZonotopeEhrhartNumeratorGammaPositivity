@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-233111-9FD3-GraphicalZonotopeEhrhartNumeratorGammaPositivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "c2f74a07892c2c9f659aa57cf3e8a3d7f7ed34c16f053461537e5f39fbeedf8a",
+      "source": {
+        "revision": "c9b8353632395158727d6172ae7a79a6ebbe7a56",
+        "path": "README.md",
+        "sha256": "798abc40050937892cc3b0e577b1a8ef496e75ec45dd6b25b90425c8f0c6ee21",
+        "authors": [
+          "Xinru Jiang",
+          "Yangbiao Zhou"
+        ],
+        "locator": "Section 4, Problem 4, printed page 22, gamma-positivity subquestion.",
+        "prior_credit": "Jiang and Zhou posed the question and computed the Ehrhart numerator of the graphical zonotope of the complete bipartite graph with three vertices in each part. Its constant and leading coefficients differ, which rules out a gamma expansion and refutes the universal assertion."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every finite simple graph $G$, is the Ehrhart numerator $h_G^*(z)$ of its graphical zonotope gamma-positive? With $s=\\deg h_G^*$, this means that there are nonnegative integers $\\gamma_0,\\ldots,\\gamma_{\\lfloor s/2\\rfloor}$ such that\n$$h_G^*(z)=\\sum_{i=0}^{\\lfloor s/2\\rfloor}\\gamma_i z^i(1+z)^{s-2i}.$$",
+          "title": "Gamma positivity of graphical zonotope Ehrhart numerators",
+          "value": "Formalizing the question and its counterexample distinguishes gamma positivity from unimodality for graphical zonotopes."
+        },
+        "zh": {
+          "statement": "对每一个有限简单图 $G$，其图带形多面体的 Ehrhart 分子 $h_G^*(z)$ 都具有伽马正性吗？令 $s=\\deg h_G^*$，所问性质是存在非负整数 $\\gamma_0,\\ldots,\\gamma_{\\lfloor s/2\\rfloor}$，使得\n$$h_G^*(z)=\\sum_{i=0}^{\\lfloor s/2\\rfloor}\\gamma_i z^i(1+z)^{s-2i}.$$",
+          "title": "图带形多面体 Ehrhart 分子的伽马正性",
+          "value": "形式化这一提问及其反例，可以明确区分图带形多面体 Ehrhart 分子的伽马正性与单峰性。"
+        }
+      }
+    }
+  }
 }
