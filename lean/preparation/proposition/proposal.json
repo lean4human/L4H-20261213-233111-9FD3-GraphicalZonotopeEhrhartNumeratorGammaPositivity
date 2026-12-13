@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite simple graph $G$, is the Ehrhart numerator $h_G^*(z)$ of its graphical zonotope gamma-positive?",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $G=(V,E)$, let $e_v$ be the standard coordinate vector at $v$ and take $Z_G=\\sum_{\\{u,v\\}\\in E}[e_u,e_v]$",
+      "id": "endpoint-segments",
+      "lean_fragment": "let edges := Finset.univ.filter (fun e : Fin n × Fin n =>\n    e.1 < e.2 ∧ G.Adj e.1 e.2)\n  -- The segment for an edge contributes t - w at its first endpoint and w at its second.\n  exact Set.ncard {x : Fin n → ℤ |\n    ∃ w : Fin n × Fin n → ℝ,\n      (∀ e ∈ edges, 0 ≤ w e ∧ w e ≤ (t : ℝ)) ∧\n      ∀ v : Fin n,\n        (x v : ℝ) = ∑ e ∈ edges,\n          ((if e.1 = v then (t : ℝ) - w e else 0) +\n           (if e.2 = v then w e else 0))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $Z_G=\\{0\\}$ when $E$ is empty.",
+      "id": "empty-edge-set",
+      "lean_fragment": "∀ v : Fin n,\n        (x v : ℝ) = ∑ e ∈ edges,\n          ((if e.1 = v then (t : ℝ) - w e else 0) +\n           (if e.2 = v then w e else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $c(G)$ for the number of connected components and $r=|V|-c(G)$ for the dimension of $Z_G$.",
+      "id": "dimension-and-components",
+      "lean_fragment": "let r := n - Nat.card G.ConnectedComponent",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\sum_{t\\ge 0}|tZ_G\\cap\\mathbb{Z}^{V}|z^t=\\frac{h_G^*(z)}{(1-z)^{r+1}}.$$",
+      "id": "ehrhart-numerator",
+      "lean_fragment": "∑ j ∈ Finset.range (r + 1),\n    Polynomial.C\n      (∑ i ∈ Finset.range (j + 1),\n        (-1 : ℤ) ^ i * (Nat.choose (r + 1) i : ℤ) *\n          (graphicalZonotopeLatticeCount G (j - i) : ℤ)) *\n      Polynomial.X ^ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $s=\\deg h_G^*$,",
+      "id": "actual-degree",
+      "lean_fragment": "let h := graphicalZonotopeHStar G\n    let s := h.natDegree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there are nonnegative integers $\\gamma_0,\\ldots,\\gamma_{\\lfloor s/2\\rfloor}$",
+      "id": "gamma-coefficients",
+      "lean_fragment": "∃ gamma : ℕ → ℕ,\n      h = ∑ i ∈ Finset.range (s / 2 + 1),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$h_G^*(z)=\\sum_{i=0}^{\\lfloor s/2\\rfloor}\\gamma_i z^i(1+z)^{s-2i}.$$",
+      "id": "gamma-identity",
+      "lean_fragment": "h = ∑ i ∈ Finset.range (s / 2 + 1),\n        Polynomial.C (gamma i : ℤ) * Polynomial.X ^ i *\n          (1 + Polynomial.X) ^ (s - 2 * i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-c9b8353632395158727d6172ae7a79a6ebbe7a56",
+  "reading": {
+    "en": {
+      "contribution": "The formal target asks for the standard gamma expansion of the Ehrhart numerator of each finite simple graph, using its actual degree and nonnegative integer coefficients.",
+      "credit": "Xinru Jiang and Yangbiao Zhou posed the question and computed the complete bipartite example with three vertices in each part. Its first and last coefficients differ, which gives a written counterexample.",
+      "motivation": "The paper establishes unimodality and characterizes palindromicity for graphical zonotope Ehrhart numerators. Its fourth problem asks whether gamma positivity always holds.",
+      "statement": "For every finite simple graph $G$, is the Ehrhart numerator $h_G^*(z)$ of its graphical zonotope gamma-positive? With $s=\\deg h_G^*$, this means that there are nonnegative integers $\\gamma_0,\\ldots,\\gamma_{\\lfloor s/2\\rfloor}$ such that\n$$h_G^*(z)=\\sum_{i=0}^{\\lfloor s/2\\rfloor}\\gamma_i z^i(1+z)^{s-2i}.$$",
+      "title": "Gamma positivity of graphical zonotope Ehrhart numerators"
+    },
+    "zh": {
+      "contribution": "冻结命题用有限简单图的端点线段和定义晶格点计数，并按 Ehrhart 分子的实际次数要求非负整系数的伽马展开。",
+      "credit": "原问由 Xinru Jiang 和 Yangbiao Zhou 提出。两位作者计算了两个部分各有三个顶点的完全二部图的 Ehrhart 分子，其首尾系数不同，给出了书面反例。",
+      "motivation": "论文证明了图带形多面体 Ehrhart 分子的单峰性，并刻画了回文情形。第四问进一步询问伽马正性是否对所有有限简单图成立。",
+      "statement": "对每一个有限简单图 $G$，其图带形多面体的 Ehrhart 分子 $h_G^*(z)$ 都具有伽马正性吗？令 $s=\\deg h_G^*$，所问性质是存在非负整数 $\\gamma_0,\\ldots,\\gamma_{\\lfloor s/2\\rfloor}$，使得\n$$h_G^*(z)=\\sum_{i=0}^{\\lfloor s/2\\rfloor}\\gamma_i z^i(1+z)^{s-2i}.$$",
+      "title": "图带形多面体 Ehrhart 分子的伽马正性"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-233111-9FD3-GraphicalZonotopeEhrhartNumeratorGammaPositivity",
+  "review_scope": {
+    "boundary_cases": "The empty sum gives the singleton origin for every dilate of an edgeless graph, including the empty vertex set. Its numerator is one and the gamma expansion has only its constant term.",
+    "correspondence": {
+      "conclusion": "For each graph the target requires equality to a gamma expansion with nonnegative integral coefficients, indexed from zero to the floor of half the actual numerator degree.",
+      "correspondence": "Each segment is represented once by the increasing vertex pair. The lattice count feeds the coefficient of the product of the series and its denominator. The expression in the conclusion implements the resulting polynomial’s gamma expansion term by term.",
+      "definitions": "The source defines the zonotope on page 2 as the sum of endpoint segments, the Ehrhart series on page 1, and its dimension on page 3. The target uses scaled segment parameters and binomial convolution for the same objects.",
+      "hypotheses": "Theorems One dot Three and One dot Four use finite simple graphs. All simple graphs on every finite size are permitted, including graphs with isolated vertices or several components.",
+      "reviewer": "site-review-PTwkW-ZjbIWo9c0NRUhmMvaOeb3zXCsoi6YTGug11x4",
+      "scope": "The universal reading follows the word always and the simple-graph context of the preceding theorems. The paper characterizes palindromicity and explicitly gives asymmetric examples. The fourth problem also asks a separate log-concavity question.",
+      "source_statement": "Section Four, Problem Four, printed page 22, asks whether the Ehrhart numerator always has log-concavity and gamma positivity. This target takes the independently answerable gamma-positivity part."
+    },
+    "dependencies": "The coefficient identification uses the usual Ehrhart degree bound for a lattice polytope and the dimension stated in the paper. The target is a standalone proposition over Mathlib and its local definitions.",
+    "domains": "Vertex sets are represented by finite initial segments. Edges come from simple undirected adjacency, segment parameters are real, lattice coordinates and polynomial coefficients are integers, and dilates and gamma coefficients use natural numbers.",
+    "nonvacuity": "The constant term of the numerator is one, so its natural degree is the genuine polynomial degree. The complete bipartite graph with three vertices in each part is included and its non-palindromic numerator obstructs the expansion.",
+    "preparer": "site-publication-c9b8353632395158727d6172ae7a79a6ebbe7a56",
+    "reviewer": "site-review-PTwkW-ZjbIWo9c0NRUhmMvaOeb3zXCsoi6YTGug11x4",
+    "source_sha256": "798abc40050937892cc3b0e577b1a8ef496e75ec45dd6b25b90425c8f0c6ee21",
+    "target_digest": "c2f74a07892c2c9f659aa57cf3e8a3d7f7ed34c16f053461537e5f39fbeedf8a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xinru Jiang",
+      "Yangbiao Zhou"
+    ],
+    "locator": "Section 4, Problem 4, printed page 22, gamma-positivity subquestion.",
+    "path": "README.md",
+    "prior_credit": "Jiang and Zhou posed the question and computed the Ehrhart numerator of the graphical zonotope of the complete bipartite graph with three vertices in each part. Its constant and leading coefficients differ, which rules out a gamma expansion and refutes the universal assertion.",
+    "revision": "c9b8353632395158727d6172ae7a79a6ebbe7a56",
+    "sha256": "798abc40050937892cc3b0e577b1a8ef496e75ec45dd6b25b90425c8f0c6ee21"
+  },
+  "source_digest": "798abc40050937892cc3b0e577b1a8ef496e75ec45dd6b25b90425c8f0c6ee21",
+  "sources": {
+    "README.md": {
+      "sha256": "798abc40050937892cc3b0e577b1a8ef496e75ec45dd6b25b90425c8f0c6ee21"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nprivate noncomputable def graphicalZonotopeLatticeCount {n : ℕ}\n    (G : SimpleGraph (Fin n)) (t : ℕ) : ℕ := by\n  classical\n  let edges := Finset.univ.filter (fun e : Fin n × Fin n =>\n    e.1 < e.2 ∧ G.Adj e.1 e.2)\n  -- The segment for an edge contributes t - w at its first endpoint and w at its second.\n  exact Set.ncard {x : Fin n → ℤ |\n    ∃ w : Fin n × Fin n → ℝ,\n      (∀ e ∈ edges, 0 ≤ w e ∧ w e ≤ (t : ℝ)) ∧\n      ∀ v : Fin n,\n        (x v : ℝ) = ∑ e ∈ edges,\n          ((if e.1 = v then (t : ℝ) - w e else 0) +\n           (if e.2 = v then w e else 0))}\n\nprivate noncomputable def graphicalZonotopeHStar {n : ℕ}\n    (G : SimpleGraph (Fin n)) : Polynomial ℤ :=\n  let r := n - Nat.card G.ConnectedComponent\n  -- Extract the numerator by multiplying the Ehrhart series by (1 - X)^(r + 1).\n  ∑ j ∈ Finset.range (r + 1),\n    Polynomial.C\n      (∑ i ∈ Finset.range (j + 1),\n        (-1 : ℤ) ^ i * (Nat.choose (r + 1) i : ℤ) *\n          (graphicalZonotopeLatticeCount G (j - i) : ℤ)) *\n      Polynomial.X ^ j\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n    let h := graphicalZonotopeHStar G\n    let s := h.natDegree\n    ∃ gamma : ℕ → ℕ,\n      h = ∑ i ∈ Finset.range (s / 2 + 1),\n        Polynomial.C (gamma i : ℤ) * Polynomial.X ^ i *\n          (1 + Polynomial.X) ^ (s - 2 * i)\n",
+    "state": "preparing",
+    "target_digest": "c2f74a07892c2c9f659aa57cf3e8a3d7f7ed34c16f053461537e5f39fbeedf8a"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The natural-size binder includes the empty graph on zero vertices and every edgeless graph.",
+      "clause": "graph-domain",
+      "conclusion": "Each graph in the domain must separately have a gamma expansion of its Ehrhart numerator.",
+      "definitions": "A simple graph has symmetric, irreflexive adjacency, and the finite vertex labels suffice after relabeling.",
+      "dependencies": "The vertex convention matches the labeled graph in Section One, and graph relabeling permutes lattice coordinates.",
+      "hypotheses": "The domain allows disconnected graphs and isolated vertices and adds no connectedness or bridgelessness requirement.",
+      "nonvacuity": "The complete bipartite graph with three vertices in each part lies in the domain at size six.",
+      "quantifiers": "The binder ranges over every natural size and every simple graph on that vertex set.",
+      "scope_and_credit": "Jiang and Zhou’s Problem Four supplies the universal wording, with simple graphs taken from the setting of Theorems One dot Three and One dot Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero dilation forces every edge weight to zero, and an empty edge sum also forces each lattice coordinate to zero.",
+      "clause": "endpoint-segments",
+      "conclusion": "The coordinate equations describe the sum of the scaled segments, and the set cardinality counts each lattice point once.",
+      "definitions": "The first endpoint receives the dilation minus its weight and the second receives its weight. The increasing pair indexes each undirected edge once.",
+      "dependencies": "The segment representation follows the Minkowski sum definition on printed page 2 and uses real equality on each integer coordinate.",
+      "hypotheses": "Weights range from zero to the dilation, which is exactly the real parameter interval of a scaled closed segment.",
+      "nonvacuity": "For one edge, the lattice points are the endpoint weight pairs with integer second coordinate between zero and the dilation.",
+      "quantifiers": "For each natural dilation and each lattice point, membership uses one simultaneous real weight assignment to the edges.",
+      "scope_and_credit": "This is Jiang and Zhou’s endpoint-segment zonotope on the finite simple graph domain of the frozen question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size zero the integer coordinate function is uniquely the empty function, and the component count and dimension are zero.",
+      "clause": "empty-edge-set",
+      "conclusion": "Each lattice coordinate is zero, so the lattice count is one and the Ehrhart numerator is the constant one.",
+      "definitions": "The empty Minkowski sum is the singleton additive identity, as is the empty coordinate sum.",
+      "dependencies": "The identification uses the empty sum identity and the fact that every vertex of an edgeless graph gives a separate component.",
+      "hypotheses": "The edge weight conditions are vacuous for the empty edge set and the all-zero real function supplies a witness.",
+      "nonvacuity": "At every size an edgeless graph supplies a case with a singleton lattice set and a gamma coefficient equal to one.",
+      "quantifiers": "For every natural dilation, an edgeless graph is handled by the same pointwise equality at each vertex.",
+      "scope_and_credit": "The paper explicitly gives its zero-zonotope convention on printed page 2, and the target includes the same case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty graph has dimension zero and a nonempty connected graph has dimension its vertex count minus one.",
+      "clause": "dimension-and-components",
+      "conclusion": "The computed dimension enters the exponent of the Ehrhart denominator and bounds the numerator degrees used in extraction.",
+      "definitions": "The cardinality of the connected-component type counts the reachability classes, including singleton isolated vertices.",
+      "dependencies": "Printed page 3 gives the dimension as vertex cardinality minus the number of components, the quantity used in Lean.",
+      "hypotheses": "A finite graph has at most as many connected components as vertices, so natural subtraction agrees with ordinary dimension subtraction.",
+      "nonvacuity": "A graph with two vertices joined by an edge plus an isolated vertex has dimension one and two connected components.",
+      "quantifiers": "For every graph the component count is taken over the same finite vertex type as its segment sum.",
+      "scope_and_credit": "The dimension is a definition used to form the numerator across the entire simple-graph domain of the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In degree zero the inner sum contributes the lattice count at dilation zero, which is one for every graph.",
+      "clause": "ehrhart-numerator",
+      "conclusion": "The finite sum constructs the numerator over the integers because its degree is bounded by the dimension.",
+      "definitions": "Multiplying the Ehrhart series by its denominator uses the alternating binomial coefficients and the lattice count at the remaining exponent.",
+      "dependencies": "Printed page 1 defines the series, and printed page 3 gives the dimension and series formula used to identify this convolution.",
+      "hypotheses": "The graphical zonotope is a lattice polytope and the dimension in the denominator is the dimension of that very polytope.",
+      "nonvacuity": "For the complete bipartite counterexample the polynomial has dimension and degree five, so its leading coefficient occurs in the extraction range.",
+      "quantifiers": "For each graph and each degree from zero through the dimension, the inner sum runs over coefficient indices from zero through that degree.",
+      "scope_and_credit": "The Ehrhart numerator is the object asked about in Problem Four, distinct from the Ehrhart counting polynomial in the dilation variable.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A constant numerator gives degree zero, so the expansion contains exactly the constant basis element.",
+      "clause": "actual-degree",
+      "conclusion": "The actual degree sets the symmetry degree and the maximum index of the gamma basis.",
+      "definitions": "Natural degree is the highest exponent with nonzero coefficient for a nonzero polynomial over the integers.",
+      "dependencies": "The degree depends on the extracted numerator, whose constant term comes from the zero dilation in the Ehrhart series.",
+      "hypotheses": "The constant coefficient of the Ehrhart numerator equals one, ensuring that the polynomial degree is defined.",
+      "nonvacuity": "The paper’s tree examples on printed page 19 have numerator degree below their dimension, so the choice of actual degree matters.",
+      "quantifiers": "The degree parameter is evaluated separately for each graph after its numerator has been constructed.",
+      "scope_and_credit": "This is the usual degree convention in gamma positivity and preserves the numerator as defined by the original authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the degree is zero or one, the range contains only index zero and the witness gives a single coefficient.",
+      "clause": "gamma-coefficients",
+      "conclusion": "The finite witness supplies every coefficient required for the degree-indexed gamma expansion.",
+      "definitions": "Natural coefficients implement nonnegative integers, and a finite list of such coefficients extends by zero to a natural-indexed function.",
+      "dependencies": "The coefficient of the lowest power in each basis element is one, so triangular coefficient comparison yields integral coefficients for an integral polynomial admitting such an expansion.",
+      "hypotheses": "Natural division by two gives the floor, which ensures each used index has twice its value at most the degree.",
+      "nonvacuity": "The constant term forces the coefficient at index zero to be one, so the condition gives a substantive equality even at the first index.",
+      "quantifiers": "For each graph there exists a coefficient function, and the equality uses exactly its indices through the floor of half the degree.",
+      "scope_and_credit": "The nonnegative integral coefficients express the gamma-positivity part of Jiang and Zhou’s fourth problem under the standard basis convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For even degree the last term is a monomial in the central degree, and for odd degree its binomial factor has exponent one.",
+      "clause": "gamma-identity",
+      "conclusion": "Each basis element is reciprocal in the stated degree, so equality gives a palindromic Ehrhart numerator.",
+      "definitions": "The term is a constant integer coefficient times the indeterminate to the index times the binomial factor to the degree minus twice the index.",
+      "dependencies": "Symmetry follows from the binomial coefficients of each basis element. The written counterexample is the numerator computation on printed page 20.",
+      "hypotheses": "The range ensures the exponent is nonnegative, so the natural subtraction represents the intended exponent exactly.",
+      "nonvacuity": "The constant and highest coefficients coincide in any such sum, while the paper’s complete bipartite example has those coefficients equal to one and twenty.",
+      "quantifiers": "The equation is a polynomial identity for every graph with its chosen coefficients, so it enforces equality in every degree.",
+      "scope_and_credit": "The equality states the positive proposition asked by Jiang and Zhou. The written counterexample supports a disproof of that exact proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9d7d0c6c54d93716d2d1d8cc8d33f607a5648d8c6ab5db1c64e4a3d1be7e2e5b",
+  "repository": "lean4human/L4H-20261213-233111-9FD3-GraphicalZonotopeEhrhartNumeratorGammaPositivity",
+  "reviewer_operation": "site-review-PTwkW-ZjbIWo9c0NRUhmMvaOeb3zXCsoi6YTGug11x4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen source states the complete universal gamma-positivity question. It supplies the graph class, the graphical zonotope and its empty-edge convention, its dimension and Ehrhart series, the actual degree, and the integral nonnegative gamma expansion. The Lean target implements each of those obligations. Problem Four on printed page 22 explicitly asks the gamma-positivity question alongside the separately answerable log-concavity question. The computation on printed page 20 provides the counterexample to this exact universal reading.",
+  "source_digest": "798abc40050937892cc3b0e577b1a8ef496e75ec45dd6b25b90425c8f0c6ee21",
+  "target_id": "proposition"
+}
