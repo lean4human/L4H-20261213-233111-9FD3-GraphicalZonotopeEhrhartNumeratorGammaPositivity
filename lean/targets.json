@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "c2f74a07892c2c9f659aa57cf3e8a3d7f7ed34c16f053461537e5f39fbeedf8a",
-      "source": {
-        "revision": "c9b8353632395158727d6172ae7a79a6ebbe7a56",
-        "path": "README.md",
-        "sha256": "798abc40050937892cc3b0e577b1a8ef496e75ec45dd6b25b90425c8f0c6ee21",
-        "authors": [
-          "Xinru Jiang",
-          "Yangbiao Zhou"
-        ],
-        "locator": "Section 4, Problem 4, printed page 22, gamma-positivity subquestion.",
-        "prior_credit": "Jiang and Zhou posed the question and computed the Ehrhart numerator of the graphical zonotope of the complete bipartite graph with three vertices in each part. Its constant and leading coefficients differ, which rules out a gamma expansion and refutes the universal assertion."
-      },
       "reading": {
         "en": {
           "statement": "For every finite simple graph $G$, is the Ehrhart numerator $h_G^*(z)$ of its graphical zonotope gamma-positive? With $s=\\deg h_G^*$, this means that there are nonnegative integers $\\gamma_0,\\ldots,\\gamma_{\\lfloor s/2\\rfloor}$ such that\n$$h_G^*(z)=\\sum_{i=0}^{\\lfloor s/2\\rfloor}\\gamma_i z^i(1+z)^{s-2i}.$$",
@@ -36,7 +23,44 @@
           "title": "图带形多面体 Ehrhart 分子的伽马正性",
           "value": "形式化这一提问及其反例，可以明确区分图带形多面体 Ehrhart 分子的伽马正性与单峰性。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The empty sum gives the singleton origin for every dilate of an edgeless graph, including the empty vertex set. Its numerator is one and the gamma expansion has only its constant term.",
+        "correspondence": {
+          "conclusion": "For each graph the target requires equality to a gamma expansion with nonnegative integral coefficients, indexed from zero to the floor of half the actual numerator degree.",
+          "correspondence": "Each segment is represented once by the increasing vertex pair. The lattice count feeds the coefficient of the product of the series and its denominator. The expression in the conclusion implements the resulting polynomial’s gamma expansion term by term.",
+          "definitions": "The source defines the zonotope on page 2 as the sum of endpoint segments, the Ehrhart series on page 1, and its dimension on page 3. The target uses scaled segment parameters and binomial convolution for the same objects.",
+          "hypotheses": "Theorems One dot Three and One dot Four use finite simple graphs. All simple graphs on every finite size are permitted, including graphs with isolated vertices or several components.",
+          "reviewer": "site-review-PTwkW-ZjbIWo9c0NRUhmMvaOeb3zXCsoi6YTGug11x4",
+          "scope": "The universal reading follows the word always and the simple-graph context of the preceding theorems. The paper characterizes palindromicity and explicitly gives asymmetric examples. The fourth problem also asks a separate log-concavity question.",
+          "source_statement": "Section Four, Problem Four, printed page 22, asks whether the Ehrhart numerator always has log-concavity and gamma positivity. This target takes the independently answerable gamma-positivity part."
+        },
+        "dependencies": "The coefficient identification uses the usual Ehrhart degree bound for a lattice polytope and the dimension stated in the paper. The target is a standalone proposition over Mathlib and its local definitions.",
+        "domains": "Vertex sets are represented by finite initial segments. Edges come from simple undirected adjacency, segment parameters are real, lattice coordinates and polynomial coefficients are integers, and dilates and gamma coefficients use natural numbers.",
+        "evidence": {
+          "audit_sha256": "6991e16f5869b7bf0d38467a4182dcf09a20ba84d08c9b5bad58a06ef1cea01c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9d7d0c6c54d93716d2d1d8cc8d33f607a5648d8c6ab5db1c64e4a3d1be7e2e5b"
+        },
+        "nonvacuity": "The constant term of the numerator is one, so its natural degree is the genuine polynomial degree. The complete bipartite graph with three vertices in each part is included and its non-palindromic numerator obstructs the expansion.",
+        "preparer": "site-publication-c9b8353632395158727d6172ae7a79a6ebbe7a56",
+        "reviewer": "site-review-PTwkW-ZjbIWo9c0NRUhmMvaOeb3zXCsoi6YTGug11x4",
+        "source_sha256": "798abc40050937892cc3b0e577b1a8ef496e75ec45dd6b25b90425c8f0c6ee21",
+        "target_digest": "c2f74a07892c2c9f659aa57cf3e8a3d7f7ed34c16f053461537e5f39fbeedf8a"
+      },
+      "source": {
+        "authors": [
+          "Xinru Jiang",
+          "Yangbiao Zhou"
+        ],
+        "locator": "Section 4, Problem 4, printed page 22, gamma-positivity subquestion.",
+        "path": "README.md",
+        "prior_credit": "Jiang and Zhou posed the question and computed the Ehrhart numerator of the graphical zonotope of the complete bipartite graph with three vertices in each part. Its constant and leading coefficients differ, which rules out a gamma expansion and refutes the universal assertion.",
+        "revision": "c9b8353632395158727d6172ae7a79a6ebbe7a56",
+        "sha256": "798abc40050937892cc3b0e577b1a8ef496e75ec45dd6b25b90425c8f0c6ee21"
+      },
+      "state": "ready",
+      "target_digest": "c2f74a07892c2c9f659aa57cf3e8a3d7f7ed34c16f053461537e5f39fbeedf8a"
     }
   }
 }
